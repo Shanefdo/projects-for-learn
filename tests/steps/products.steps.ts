@@ -68,4 +68,21 @@ export class ProductsSteps {
     await expect(this.productsPage.productsPageItemCount).toHaveValue("0");
   }
 
+  /**
+   * Validates the product item information
+   * @returns {Promise<void>}
+   * @memberof ProductsSteps
+   */
+  async validateProductItemInformation(): Promise<void> {
+    await expect(this.productsPage.productsPageItemInformation).toBeVisible();
+    await this.productsPage.productsPageItemInformation.click();
+    await expect(this.productsPage.productsPageItemInformationHeading).toBeVisible();
+    await this.productsPage.productsPageIncreaseButton.click();
+    await expect(this.productsPage.productsPageQuantityInput).toHaveValue("1");
+    await this.productsPage.productsPageDecreaseButton.click();
+    await expect(this.productsPage.productsPageQuantityInput).toHaveValue("0");
+    await this.productsPage.productsPageIncreaseButton.click();
+    await expect(this.productsPage.productsPageQuantityInput).toHaveValue("1");
+  }
+
 }
